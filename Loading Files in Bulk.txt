@@ -1,0 +1,11 @@
+library(tidyverse)
+setwd("/Users/mhewitt/Downloads/Academic Impact Reports 22/As Csv")
+path = "/Users/mhewitt/Downloads/Academic Impact Reports 22/As Csv"
+out.file <- " "
+file.names <- dir(path)
+dataframelist <- list()
+for(i in 1:length(file.names)){
+  file <- read.csv(file.names[i],header=FALSE,stringsAsFactors = FALSE)
+  dataframelist[[i]] <- file
+}
+names(dataframelist) <- file.names

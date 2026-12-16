@@ -1,0 +1,64 @@
+CombinedOriginal <- read.csv("/Users/mhewitt/Downloads/Academic Impact Reports 22/ILEARN/ILEARN2022.csv")																									
+
+library(dplyr)																									
+
+MathSGP21 <- CombinedOriginal %>%																									
+  group_by(School,Grade) %>%																									
+  summarize(Count = n(), Median = median(X2021.SGP.MATH,na.rm=T))																									
+
+
+MathSGP22 <- CombinedOriginal %>%																									
+  group_by(School,Grade) %>%																									
+  summarize(Count = n(), Median = median(X2022..SGP.MATH,na.rm=T))																									
+
+ELASGP21<- CombinedOriginal %>%																									
+  group_by(School,Grade) %>%																									
+  summarize(Count = n(), Median = median(X2021.SGP.ELA,na.rm=T))																									
+
+ELASGP22<- CombinedOriginal %>%																									
+  group_by(School,Grade) %>%																									
+  summarize(Count = n(), Median = median(X2022..SGP.ELA,na.rm=T))																									
+
+MathSGP21_Avg <- CombinedOriginal %>%																									
+  group_by(School,Grade) %>%																									
+  summarize(Count = n(), mean = mean(X2021.SGP.MATH,na.rm=T))																									
+
+MathSGP22_Avg <- CombinedOriginal %>%																									
+  group_by(School,Grade) %>%																									
+  summarize(Count = n(), mean = mean(X2022..SGP.MATH,na.rm=T))																									
+
+ELASGP21_Avg <- CombinedOriginal %>%																									
+  group_by(School,Grade) %>%																									
+  summarize(Count = n(), mean = mean(X2021.SGP.ELA,na.rm=T))																									
+
+ELASGP22_Avg <- CombinedOriginal %>%																									
+  group_by(School,Grade) %>%																									
+  summarize(Count = n(), mean = mean(X2022..SGP.ELA,na.rm=T))																									
+
+
+Name <- c(ELASGP21, ELASGP22, MathSGP21,MathSGP22,ELASGP21_Avg,ELASGP22_Avg,MathSGP21_Avg,MathSGP22_Avg)																									
+
+School <- ELASGP21$School																									
+
+Grade <- ELASGP21$Grade																									
+
+DF <- data.frame(School, Grade, Name)																									
+names(DF)																									
+
+drop <- c("Grade.1","Grade.2","Grade.3","Grade.4","School.1","School.2","School.3","School.4","Grade.5","Grade.6","Grade.7","Grade.8","School.5","School.6","School.7","School.8","Count.1","Count.2","Count.3","Count.4","Count.5","Count.6","Count.7","Count.8")																									
+
+DF = DF[,!(names(DF) %in% drop)]																									
+names(DF)																									
+
+names(DF)[4] <- 'ELA_21_Median'																									
+names(DF)[5] <- 'ELA_22_Median'																									
+names(DF)[6] <- 'Math_21_Median'																									
+names(DF)[7] <- 'Math_22_Median'																									
+names(DF)[8] <- 'ELA_21_Average'																									
+names(DF)[9] <- 'ELA_22_Average'																									
+names(DF)[10] <- 'Math_21_Average'																									
+names(DF)[11] <- 'Math_22_Average'																									
+
+#View(DF)																									
+
+write.csv(DF,"/Users/mhewitt/Downloads/Academic Impact Reports 22/ILEARN/SummaryTables22.csv")

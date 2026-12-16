@@ -1,0 +1,83 @@
+library(dplyr)
+
+TE <- read.csv("/Users/mhewitt/Downloads/5th:8th Grade and Following Schools/2018-19students.csv")
+
+names(TE)[1] <- 'Schoolname'
+names(TE)[2]<- 'Student ID'
+names(TE)[3] <- 'Grade'
+names(TE)[4] <- 'Enrollment Status'
+names(TE)[5] <- 'Current Grade'
+names(TE)[6] <- 'Current School'
+
+TE <- TE %>%
+  group_by(`Student ID`) %>%
+   mutate(V = row_number()) %>%
+  ungroup() %>%
+  pivot_wider(
+ id_cols = `Student ID`,
+ names_from = V,
+ values_from =  !c(`Student ID`, V),
+  values_fill = NA) 
+
+
+  TE <- TE%>%
+  select('Student ID', 'Schoolname_1','Schoolname_2','Schoolname_3', 'Grade_1', 'Enrollment Status_1', 'Current Grade_1', 'Current School_1')
+
+
+TE$Second <- NULL
+TE$Third <- NULL
+
+StudentID <- TE$`Student ID`
+
+ for (i in StudentID){
+    if (TE$Schoolname_1 != TE$Schoolname_2){TE$Second == TE$Schoolname_2}
+   else if (TE$Schoolname_2 != TE$Schoolname_3){TE$Third == TE$Schoolname_3}
+   else NULL}
+
+View(TE)
+TN <- read.csv("/Users/mhewitt/Downloads/5th:8th Grade and Following Schools/2019-20students.csv")
+
+names(TN)[1] <- 'Schoolname'
+names(TN)[2]<- 'Student ID'
+names(TN)[3] <- 'Grade'
+
+TN <- TN %>%
+  group_by(`Student ID`) %>%
+  mutate(V = row_number()) %>%
+  ungroup() %>%
+  pivot_wider(
+    id_cols = `Student ID`,
+    names_from = V,
+    values_from =  !c(`Student ID`, V),
+    values_fill = NA) 
+
+
+
+TN <- TN %>%
+  select('Student ID', 'Schoolname_1', 'Schoolname_2','Schoolname_3', 'Grade_1')
+
+
+Combined <- merge(TE, TN, by= 'Student ID', all.x = TRUE, all.y = FALSE)
+
+Combined <- distinct(Combined)
+
+
+names(Combined)[1] <- 'Student ID'
+names(Combined)[2] <- '2018-19 School 1'
+names(Combined)[3] <- '2018-19 School 2'
+names(Combined)[4] <- '2018-19 School 3'
+names(Combined)[5] <- '2018-19 Grade'
+names(Combined)[6] <- 'Enrollment Status'
+names(Combined)[7] <- 'Current Grade'
+names(Combined)[8] <- 'Current School' 
+names(Combined)[9] <- '2019-20 School 1'
+names(Combined)[10] <- '2019-20 School 2'
+names(Combined)[11] <- '2019-20 School 3'
+names(Combined)[12] <- '2019-20 Grade'
+
+Combined <- Combined %>%
+  select('Student ID','Enrollment Status','2018-19 School 1', '2018-19 School 2','2018-19 School 3','2018-19 Grade','2019-20 School 1', '2019-20 School 2','2019-20 School 3','2019-20 Grade','Current School','Current Grade')
+
+View(Combined)
+
+write.csv( Combined,"/Users/mhewitt/Downloads/5th:8th Grade and Following Schools/Combined.csv" )

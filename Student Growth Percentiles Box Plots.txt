@@ -1,0 +1,39 @@
+#SGP Plots
+
+
+CO <- read.csv("/Users/mhewitt/Downloads/Academic Impact Reports 22/ILEARN/ILEARN2022.csv")																									
+# <- CO$MATH.2019.SGP.1																									
+
+ELA.2021.SGP <- CO$X2021.SGP.ELA		
+Math.2021.SGP <- CO$X2021.SGP.MATH
+ELA.2022.SGP <- CO$X2022..SGP.ELA
+Math.2022.SGP <- CO$X2022..SGP.MATH
+
+Ethnicity <- CO$Ethnicity
+
+CO$School<- ifelse(CO$School %in% c("Coquillard","Darden","Marshall", "McKinley","Swanson","Tarkington","Harrison","Kennedy","LaSalle","Madison","Lincoln","Marquette", "Monroe","Muessel","Nuner","Warren","Wilson"),"Elementary",CO$School)																									
+
+CO$School <- ifelse(CO$School %in% c("ClayIA", "Edison","Jackson", "Jefferson","Dickinson","Navarre"),"Middle",CO$School)																									
+
+CO$School <- ifelse(CO$School %in% c("Adams","Bendix","Clay HS","WHS","Riley","Perley"), "High", CO$School)																									
+
+
+School <- CO$School %in% c("Elementary","Middle","High","Virtual")																									
+
+ELA_21 <- ggplot(CO, aes(x= School, y= ELA.2021.SGP))+																									
+  geom_boxplot(fill = "light blue", outlier.shape = 8, outlier.size = 4)+labs(title="ELA SGP 2021 - Cohort", subtitle = "per School Level")																							
+
+Math_21 <- ggplot(CO, aes(x= School, y= Math.2021.SGP))+																									
+  geom_boxplot(fill = "light blue", outlier.shape = 8, outlier.size = 4)+labs(title="Math SGP 2021 - Cohort", subtitle = "per School Level")		
+
+
+ELA_22 <- ggplot(CO, aes(x= School, y= ELA.2022.SGP))+																									
+  geom_boxplot(fill = "light blue", outlier.shape = 8, outlier.size = 4)+labs(title="ELA SGP 2022 ", subtitle = "per School Level")																							
+
+Math_22 <- ggplot(CO, aes(x= School, y= Math.2022.SGP))+																									
+  geom_boxplot(fill = "light blue", outlier.shape = 8, outlier.size = 4)+labs(title="Math SGP 2022 ", subtitle = "per School Level")																							
+
+
+
+#(Ethnicity <- 
+#ggplot(CO, aes(Level,ELA.2021.SGP))+geom_boxplot(fill= "light blue", outlier.shape=5, outlier.size = 2)+labs(title="ELA SGP 2022", subtitle = "per School Level")+facet_wrap(~Ethnicity))

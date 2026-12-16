@@ -1,0 +1,51 @@
+library(tidyverse)
+Errors <- read.csv("/Users/mhewitt/Downloads/Errors Cleanup/QueryResults (7).csv")
+#Remove rows that start with the left bracket
+Errors <- subset(Errors, School.Name != "{")
+#Create an additional column to store the original Message.Detail data
+Errors$Message2 <- Errors$Message.Detail
+#Split out the additional column defined above by space (like split text to column feature)
+Errors <- cSplit(Errors,"Message2",sep=" ")
+#Rename the column that contains the unique identifier from the Message.Detail
+names(Errors)[21]<- "SPN From Message"
+#Modify the table to contain necessary columns
+Errors <- Errors %>%
+  select("School.Name","Processing.Date","Teacher.Number","Staff.Name","State.Identifier","Gender"
+         ,"Error.Code","Message.Detail","Publishing.ID","userdcid","Resource.ID","SPN From Message")
+
+#Errors <- cSplit(Errors,"Message.Detail",sep=" ")
+#Define new column which will store the Error Type
+Error.Type <- NA
+#Append the new column Error.Type to the table, conditionally based on contents of Message.Detail string
+#Errors<- Errors %>%
+# mutate_if(is.factor, as.character) %>%
+#mutate(Error.Type = ifelse(grepl("Validation of 'StudentPost'was not matched successfully in the Identity system",Message.Detail),"STN Identity Error", 
+#ifelse(grepl("StudentUniqueId is required", Message.Detail),"Missing STN")),"Other")
+
+#Errors <- Errors %>%
+# mutate(Error.Type = case_when(Message.Detail == grep("was not matched successfully in identity system")~"STN Identity Error",
+#Message.Detail == grep("Student UniqueId is required")~"Missing STN"))
+
+Errors <- Errors %>%
+  mutate(Error.Type = ifelse(grepl("Please verify through the identities API before resubmitting this staff", Message.Detail),"Verify SPN",
+                             ifelse(grepl("Message Removed - Retry Publishing", Message.Detail),"Retry Publishing - Error Nonexistent",  
+                                    ifelse(grepl("unexpected error",Message.Detail),"Unexpected Error",
+                                           "Other"))))
+
+### SPN Errors Code - add on to SPN Error Cleaning code
+
+names(Errors)[3] <- "EN"
+
+#Load Additional Files
+RDS <- read.csv("/Users/mhewitt/Downloads/Errors Cleanup/RDS41323.csv", skip = 1)
+RDS$EN <- as.character(RDS$EN)
+
+SQL <- read.csv("/Users/mhewitt/Downloads/Errors Cleanup/TeacherDOB.csv")
+names(SQL)[1] <- "userdcid"
+
+Base <- left_join(Errors,SQL, by = "userdcid")
+
+Comparison <- left_join(Base,RDS, by = "EN")
+
+
+write.csv(Comparison, "/Users/mhewitt/Downloads/Errors Cleanup/Cleaned_Errors_4_13_23.csv")

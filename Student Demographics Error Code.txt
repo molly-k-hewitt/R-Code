@@ -1,0 +1,28 @@
+library(tidyverse)
+library(dplyr)
+library(splitstackshape)
+Errors <- read.csv("/Users/mhewitt/Downloads/Errors Cleanup/QueryResults.csv")
+#Remove rows that start with the left bracket
+Errors <- subset(Errors, School.Name != "{")
+#Create an additional column to store the original Message.Detail data
+Errors$Message2 <- Errors$Message.Detail
+#Split out the additional column defined above by space (like split text to column feature)
+Errors <- cSplit(Errors,"Message2",sep=" ")
+#Rename the column that contains the unique identifier from the Message.Detail
+names(Errors)[23]<- "STN From Message"
+#Modify the table to contain necessary columns
+Errors <- Errors %>%
+  select("School.Name","Processing.Date","Student.Number","Student.Name","STN.Number","Gender",
+         "Grade.Level","Error.Code","Message.Detail","STN From Message")
+#Define new column which will store the Error Type
+Error.Type <- NA
+#Append the new column Error.Type to the table, conditionally based on contents of Message.Detail string
+Errors <- Errors %>%
+  mutate(Error.Type = ifelse(grepl("was not matched successfully in the Identity system",Message.Detail),"STN Identity Error",
+                             ifelse(grepl("StudentUniqueId is required",Message.Detail),"Missing STN",
+                                    ifelse(grepl("does not have an active enrollment OR primary enrollment is identified as false", Message.Detail),"No Active/Primary Enrollment",
+                                           "Other"))))
+
+
+
+write.csv(Errors,"/Users/mhewitt/Downloads/Errors Cleanup/ErrorsCleaned93022.csv")
