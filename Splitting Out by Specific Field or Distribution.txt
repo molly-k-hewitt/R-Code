@@ -1,0 +1,9 @@
+List <- list(unique(Exits_Filtered$SCHOOL))
+for (i in List) {
+  New <- split.data.frame(Exits_Filtered, f= Exits_Filtered$SCHOOL, drop = FALSE)
+}
+setwd("/Users/mhewitt/Downloads/Cohorts/Filtered and Split Out by School")
+for(i in seq_along(New)){
+  filename = paste(names(New)[i],"Cohorts23-26.csv")
+  write.csv(New[[i]], filename)
+}

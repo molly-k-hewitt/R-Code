@@ -1,0 +1,171 @@
+#Cohort Rbind
+#Downloaded from Learning Connection
+#November 4, 2022
+library(dplyr)
+
+#Adams22 <- read.csv("/Users/mhewitt/Downloads/Cohorts 2022/Adams.csv", skip=3)
+#Adams22 <- mutate(Adams22, School ="Adams")
+#Clay22 <- read.csv("/Users/mhewitt/Downloads/Cohorts 2022/Clay.csv", skip=3)
+#Clay22 <- mutate(Clay22, School ="Clay")
+#JJC22 <- read.csv("/Users/mhewitt/Downloads/Cohorts 2022/JJC.csv", skip=3)
+#JJC22 <- mutate(JJC22, School="JJC")
+#Riley22 <- read.csv("/Users/mhewitt/Downloads/Cohorts 2022/Riley.csv", skip=3)
+#Riley22 <- mutate(Riley22, School="Riley")
+#RUA22 <- read.csv("/Users/mhewitt/Downloads/Cohorts 2022/RUA.csv", skip=3)
+#RUA22 <- mutate(RUA22, School = "RUA")
+#Virtual22 <- read.csv("/Users/mhewitt/Downloads/Cohorts 2022/Virtual.csv", skip=3)
+#Virtual22 <- mutate(Virtual22, School = "Virtual")
+#WHS22 <- read.csv("/Users/mhewitt/Downloads/Cohorts 2022/Washington.csv", skip=3)
+#WHS22 <- mutate(WHS22, School = "Washington")
+#YAS22 <- read.csv("/Users/mhewitt/Downloads/Cohorts 2022/Studebaker.csv", skip=3)
+#YAS22 <- mutate(YAS22, School = "YAS")
+
+Adams23 <- read.csv("/Users/mhewitt/Downloads/Cohorts/2023/Adams2023.csv", skip=3)
+Adams23 <- mutate(Adams23,School= "Adams")
+Clay23 <- read.csv("/Users/mhewitt/Downloads/Cohorts/2023/Clay2023.csv", skip=3)
+Clay23 <- mutate(Clay23, School="Clay")
+JJC23 <- read.csv("/Users/mhewitt/Downloads/Cohorts/2023/JJC2023.csv", skip=3)
+JJC23 <- mutate(JJC23,School="JJC")
+Riley23 <- read.csv("/Users/mhewitt/Downloads/Cohorts/2023/Riley2023.csv", skip=3)
+Riley23 <- mutate(Riley23, School = "Riley")
+RUA23 <- read.csv("/Users/mhewitt/Downloads/Cohorts/2023/RUA2023.csv", skip=3)
+RUA23 <- mutate(RUA23, School = "RUA")
+Virtual23 <- read.csv("/Users/mhewitt/Downloads/Cohorts/2023/Virtual2023.csv", skip=3)
+Virtual23 <- mutate(Virtual23, School = "Virtual")
+WHS23  <- read.csv("/Users/mhewitt/Downloads/Cohorts/2023/WHS2023.csv", skip=3)
+WHS23 <- mutate(WHS23, School = "Washington")
+YAS23 <- read.csv("/Users/mhewitt/Downloads/Cohorts/2023/Studebaker2023.csv", skip=3)
+YAS23 <- mutate(YAS23, School = "YAS")
+
+
+Adams24 <- read.csv("/Users/mhewitt/Downloads/Cohorts/2024/Adams2024.csv", skip=3)
+Adams24 <- mutate(Adams24,School= "Adams")
+Clay24 <- read.csv("/Users/mhewitt/Downloads/Cohorts/2024/Clay2024.csv", skip=3)
+Clay24 <- mutate(Clay24, School="Clay")
+JJC24 <- read.csv("/Users/mhewitt/Downloads/Cohorts/2024/JJC2024.csv", skip=3)
+JJC24 <- mutate(JJC24, School = "JJC")
+Riley24 <- read.csv("/Users/mhewitt/Downloads/Cohorts/2024/Riley2024.csv", skip=3)
+Riley24 <- mutate(Riley24, School = "Riley")
+RUA24 <- read.csv("/Users/mhewitt/Downloads/Cohorts/2024/RUA2024.csv", skip=3)
+RUA24 <- mutate(RUA25, School = "RUA")
+Virtual24 <- read.csv("/Users/mhewitt/Downloads/Cohorts/2024/Virtual2024.csv", skip=3)
+Virtual24 <- mutate(Virtual24, School = "Virtual")
+WHS24 <- read.csv("/Users/mhewitt/Downloads/Cohorts/2024/WHS2024.csv", skip=3)
+WHS24 <- mutate(WHS24, School = "Washington")
+
+Adams25 <- read.csv("/Users/mhewitt/Downloads/Cohorts/2025/Adams2025.csv", skip=3)
+Adams25 <- mutate(Adams25, School = "Adams")
+Clay25 <- read.csv("/Users/mhewitt/Downloads/Cohorts/2025/Clay2025.csv", skip=3)
+Clay25 <- mutate(Clay25, School= "Clay")
+JJC25 <- read.csv("/Users/mhewitt/Downloads/Cohorts/2025/JJC2025.csv", skip=3)
+JJC25 <- mutate(JJC25, School = "JJC")
+Riley25 <- read.csv("/Users/mhewitt/Downloads/Cohorts/2025/Riley2025.csv", skip=3)
+Riley25 <- mutate(Riley25, School = "Riley")
+RUA25 <- read.csv("/Users/mhewitt/Downloads/Cohorts/2025/RUA2025.csv", skip=3)
+RUA25 <- mutate(RUA25, School = "RUA")
+Virtual25 <- read.csv("/Users/mhewitt/Downloads/Cohorts/2025/Virtual2025.csv", skip=3)
+Virtual25 <- mutate(Virtual25, School = "Virtual")
+WHS25 <- read.csv("/Users/mhewitt/Downloads/Cohorts/2025/WHS2025.csv", skip=3)
+WHS25 <- mutate(WHS25, School = "Washington")
+
+Adams26 <- read.csv("/Users/mhewitt/Downloads/Cohorts/2026/Adams2026.csv", skip=3)
+Adams26 <- mutate(Adams26, School = "Adams")
+Clay26 <- read.csv("/Users/mhewitt/Downloads/Cohorts/2026/Clay2026.csv", skip=3)
+Clay26 <- mutate(Clay26, School= "Clay")
+#JJC26 <- read.csv("/Users/mhewitt/Downloads/Cohorts/2026/JJC2026.csv", skip=3)
+#JJC26 <- mutate(JJC26, School = "JJC")
+Riley26 <- read.csv("/Users/mhewitt/Downloads/Cohorts/2026/Riley2026.csv", skip=3)
+Riley26 <- mutate(Riley26, School = "Riley")
+RUA26 <- read.csv("/Users/mhewitt/Downloads/Cohorts/2026/RUA2026.csv", skip=3)
+RUA26 <- mutate(RUA26, School = "RUA")
+Virtual26 <- read.csv("/Users/mhewitt/Downloads/Cohorts/2026/Virtual2026.csv", skip=3)
+Virtual26 <- mutate(Virtual26, School = "Virtual")
+WHS26 <- read.csv("/Users/mhewitt/Downloads/Cohorts/2026/WHS2026.csv", skip=3)
+WHS26 <- mutate(WHS26, School = "Washington")
+
+#2022 Cohorts
+#TT <- rbind(Adams22,Clay22)
+#TT <- rbind(TT,JJC22)
+#TT <- rbind(TT,Riley22)
+#TT <- rbind(TT,RUA22)
+#TT <- rbind(TT,Virtual22)
+#TT <- rbind(TT,WHS22)
+#TT <- rbind(TT,YAS22)
+
+#2023 Cohorts
+TTH <- rbind(Adams23,Clay23)
+TTH <- rbind(TTH,JJC23)
+TTH <- rbind(TTH,Riley23)
+TTH <- rbind(TTH,RUA23)
+TTH <- rbind(TTH,Virtual23)
+TTH <- rbind(TTH,WHS23)
+TTH <- rbind(TTH,YAS23)
+
+#2024 Cohorts
+TTF <- rbind(Adams24,Clay24)
+TTF <- rbind(TTF,JJC24)
+TTF <- rbind(TTF,Riley24)
+TTF <- rbind(TTF,RUA24)
+TTF <- rbind(TTF,Virtual24)
+TTF <- rbind(TTF,WHS24)
+
+
+#2025 Cohorts
+TTFI <- rbind(Adams25,Clay25)
+TTFI <- rbind(TTFI,JJC25)
+TTFI <- rbind(TTFI,Riley25)
+TTFI <- rbind(TTFI,RUA25)
+TTFI <- rbind(TTFI,Virtual25)
+TTFI <- rbind(TTFI, WHS25)
+
+#2026 Cohorts
+TTS <- rbind(Adams26,Clay26)
+#TTS <- rbind(TTS,JJC26)
+TTS <- rbind(TTS,Riley26)
+TTS <- rbind(TTS,RUA26)
+TTS <- rbind(TTS,Virtual26)
+TTS <- rbind(TTS, WHS26)
+
+
+TTH <- TTH %>%
+  mutate(Cohort_Year = "2023")
+TTF <- TTF %>%
+  mutate(Cohort_Year = "2024")
+TTFI <- TTFI %>%
+  mutate(Cohort_Year = "2025")
+TTS <- TTS %>%
+  mutate(Cohort_Year = "2026") 
+
+
+
+Full <- rbind(TTH,TTF)
+Full <- rbind(Full,TTFI)
+Full <- rbind(Full,TTS)
+
+SQL <- read.csv("/Users/mhewitt/Downloads/Cohorts/ExitsforCohortMerge21623.csv")
+names(SQL) <- c("StudentID","STN","Enroll_Status","Student_Number","Student Name","Grade_Level","School","Guardian Email","Exit Date","Exit Comment","Ethnicity","DOB","PSE","Total Earned Credits","Exit Reason")
+SQL$ETHNICITY <- as.character(SQL$Ethnicity)
+SQL <- SQL %>%
+  mutate(Ethnicity2 = ifelse(Ethnicity == "1", "American Indian",
+                             ifelse(Ethnicity == "2","Black-African American",
+                                    ifelse(Ethnicity == "3", "Asian",
+                                           ifelse(Ethnicity == "4","Hispanic",
+                                                  ifelse(Ethnicity == "5","White",
+                                                         ifelse(Ethnicity == "6", "Multi",
+                                                                ifelse(Ethnicity =="7","Hawaii-Pacific Islander",
+                                                                       "Not Spectfied"))))))))
+
+
+
+library(numform)
+SQL$STN <- f_pad_zero(SQL$STN, width = 9, pad.char = "0")
+Full$STN <- f_pad_zero(Full$STN, width = 9, pad.char = "0")
+Merged <- merge(Full,SQL,by = "STN",all.x = TRUE,
+                all.y = FALSE)
+
+
+Exits <- Merged %>%
+  filter(Enroll_Status != 0)
+
+write.csv(Exits,"/Users/mhewitt/Downloads/Cohorts/ExitsMergedwithCohorts21623.csv")
+write.csv(Merged,"/Users/mhewitt/Downloads/Cohorts/MergedCohortswithPS21623.csv")

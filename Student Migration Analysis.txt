@@ -1,0 +1,119 @@
+ME14_15p1<- read.csv("/Users/mhewitt/Downloads/Student Mobility Analysis/ME14-15p1.csv")
+ME14_15p1<- ME14_15p1 %>%
+  mutate(SchoolYear = "2014-15p1") %>%
+  mutate(Period = "1")
+ME14_15p2 <- read.csv("/Users/mhewitt/Downloads/Student Mobility Analysis/ME14-15p2.csv")
+ME14_15p2 <- ME14_15p2 %>%
+  mutate(SchoolYear = "2014-15p2") %>%
+  mutate(Period ="2")
+ME15_16p1 <- read.csv("/Users/mhewitt/Downloads/Student Mobility Analysis/ME15-16p1.csv")
+ME15_16p1 <- ME15_16p1 %>%
+  mutate(SchoolYear = "2015-16p1") %>%
+  mutate(Period="1")
+ME15_16p2 <- read.csv("/Users/mhewitt/Downloads/Student Mobility Analysis/ME15-16p2.csv")
+ME15_16p2 <- ME15_16p2 %>%
+  mutate(SchoolYear="2015-16p2")%>%
+  mutate(Period="2")
+ME16_17p1 <- read.csv("/Users/mhewitt/Downloads/Student Mobility Analysis/ME16-17p1.csv")
+ME16_17p1 <- ME16_17p1 %>%
+  mutate(SchoolYear="2016-17p1")%>%
+  mutate(Period="1")
+ME16_17p2 <- read.csv("/Users/mhewitt/Downloads/Student Mobility Analysis/ME16-17p2.csv")
+ME16_17p2 <- ME16_17p1 %>%
+  mutate(SchoolYear="2016-17p2")%>%
+  mutate(Period="2")
+ME17_18p1 <- read.csv("/Users/mhewitt/Downloads/Student Mobility Analysis/ME17-18p1.csv")
+ME17_18p1 <- ME17_18p1 %>%
+  mutate(SchoolYear="2017-18p1")%>%
+  mutate(Period="1")
+ME17_18p2 <- read.csv("/Users/mhewitt/Downloads/Student Mobility Analysis/ME17-18p2.csv")
+ME17_18p2 <- ME17_18p2 %>%
+  mutate(SchoolYear="2017-18p2")%>%
+  mutate(Period="2")
+ME18_19p1 <- read.csv("/Users/mhewitt/Downloads/Student Mobility Analysis/ME18-19p1.csv")
+ME18_19p1 <- ME18_19p1 %>%
+  mutate(SchoolYear="2018-19p1")%>%
+  mutate(Period="1")
+ME18_19p2 <- read.csv("/Users/mhewitt/Downloads/Student Mobility Analysis/ME18-19p2.csv")
+ME18_19p2 <- ME18_19p2 %>%
+  mutate(SchoolYear="2018-19p2")%>%
+  mutate(Period="2")
+ME19_20p1 <- read.csv("/Users/mhewitt/Downloads/Student Mobility Analysis/ME19-20p1.csv")
+ME19_20p1 <- ME19_20p1 %>%
+  mutate(SchoolYear="2019-20p1")%>%
+  mutate(Period="1")
+ME19_20p2 <- read.csv("/Users/mhewitt/Downloads/Student Mobility Analysis/ME19-20p2.csv")
+ME19_20p2 <- ME19_20p2 %>%
+  mutate(SchoolYear="2019-20p2")%>%
+  mutate(Period="2")
+ME20_21p1 <- read.csv("/Users/mhewitt/Downloads/Student Mobility Analysis/ME20-21p1.csv")
+ME20_21p1 <- ME20_21p1 %>%
+  mutate(SchoolYear="2020-21p1")%>%
+  mutate(Period="1")
+ME20_21p2 <- read.csv("/Users/mhewitt/Downloads/Student Mobility Analysis/ME20-21p2.csv")
+ME20_21p2 <- ME20_21p2 %>%
+  mutate(SchoolYear="2020-21p2")%>%
+  mutate(Period="2")
+ME21_22p1 <- read.csv("/Users/mhewitt/Downloads/Student Mobility Analysis/ME21-22p1.csv")
+ME21_22p1 <- ME21_22p1 %>%
+  mutate(SchoolYear="2021-22p1")%>%
+  mutate(Period="1")
+ME21_22p2 <- read.csv("/Users/mhewitt/Downloads/Student Mobility Analysis/ME21-22p2.csv")
+ME21_22p2 <- ME21_22p2 %>%
+  mutate(SchoolYear="2021-22p2")%>%
+  mutate(Period="2")
+ME22_23p1 <- read.csv("/Users/mhewitt/Downloads/Student Mobility Analysis/ME22-23p1.csv")
+
+ME <- rbind(ME14_15p1,ME14_15p2,ME15_16p1,ME15_16p2,ME16_17p1,ME16_17p2,ME17_18p1,ME17_18p2, ME18_19p1,ME18_19p2, ME19_20p1,ME19_20p2,ME20_21p1,ME20_21p2,ME21_22p1,ME21_22p2)
+
+ME <- ME %>%
+  mutate(YearCode = ifelse(SchoolYear == "2014-15p1", 1, 
+                           ifelse(SchoolYear == "2014-15p2",2,
+                                  ifelse(SchoolYear == "2015-16p1",3,
+                                         ifelse(SchoolYear== "2015-16p2",4,
+                                                ifelse(SchoolYear == "2016-17p1",5,
+                                                       ifelse(SchoolYear == "2016-17p2",6,
+                                                              ifelse(SchoolYear == "2017-18p1",7,
+                                                                     ifelse(SchoolYear == "2017-18p2",8,
+                                                                            ifelse(SchoolYear=="2018-19p1",9,
+                                                                                   ifelse(SchoolYear =="2018-19p2",10,
+                                                                                          ifelse(SchoolYear == "2019-20p1",11,
+                                                                                                 ifelse(SchoolYear == "2019-20p2",12,
+                                                                                                        ifelse(SchoolYear == "2020-21p1",13,
+                                                                                                               ifelse(SchoolYear =="2020-21p2",14,
+                                                                                                                      ifelse(SchoolYear=="2021-22p1",15,
+                                                                                                                            ifelse(SchoolYear=="2021-22p2",16,
+                                                                                                                                   0)))))))))))))))))
+
+
+
+
+
+
+
+
+
+for (i in (1:nrow(ME))){
+  Student <-ME$STN[i]
+  Year <- ME$YearCode[i]
+  Grade <-ME$GRADE[i]
+  School <-ME$SCHL[i]
+
+}
+
+Stayed <- ME%>%
+   filter(YearCode == YearCode+1)%>%
+   select("STN")  
+ 
+Next_School <- ME %>%
+   filter(STN == Student,
+          YearCode == YearCode+1) %>%
+   select("STN","SCHL")
+
+ME_Exits <- ME %>%
+  mutate(Exit = ifelse(Student %in% Stayed, 0, 1))
+  
+ME_Adv <- ME_Exits %>%
+  mutate(Advanced = ifelse(Exit == 1 & YearCode < 9 & Grade %in% c(4,8),1,
+                                         ifelse(Exit ==1 & YearCode >= 9 & Grade %in% c(5,8),1,
+                                           0)))

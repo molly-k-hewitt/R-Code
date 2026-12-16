@@ -1,0 +1,12 @@
+All_Merged <- read.csv("/Users/mhewitt/Downloads/CombinedCohorts.csv")
+names(All_Merged)[19] <- "SCHOOL"
+names(All_Merged)[26] <- "Total.Earned.Credits"
+All_Filtered <- All_Merged %>%  
+filter(CohortStatus == "Retained (lower grade now)")  %>%  
+arrange(Total.Earned.Credits)List <- list(unique(All_Filtered$SCHOOL))
+for (i in List) { 
+ New <- split.data.frame(All_Filtered, f= All_Filtered$SCHOOL, drop = FALSE)}
+setwd("/Users/mhewitt/Downloads/Cohorts/Filtered and Split Out by School 3623")
+for(i in seq_along(New)){  filename = paste(names(New)[i],"Cohorts23-26.csv")  
+
+write.csv(New[[i]], filename)}#| CohortStatus == "Unknown")
